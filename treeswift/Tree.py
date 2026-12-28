@@ -1555,7 +1555,7 @@ def read_tree_newick(newick):
     try:
         t = Tree(); t.is_rooted = ts.startswith('[&R]')
         if ts[0] == '[':
-            ts = ']'.join(ts.split(']')[1:]).strip(); ts = ts.replace(', ',',')
+            ts = ']'.join(ts.split(']')[1:]).strip()
         n = t.root; i = 0; parse_length = False; parse_label = False
         while i < len(ts):
             # end of Newick string
@@ -1612,7 +1612,11 @@ def read_tree_newick(newick):
                 label = ''
                 while parse_label or ts[i] not in {':', ',', ';', ')', '['}:
                     if ts[i] == "'":
-                        parse_label = not parse_label
+                        if parse_label and ts[i+1:i+2] == "'":
+                            label += "'"
+                            i += 1
+                        else:
+                            parse_label = not parse_label
                     else:
                         label += ts[i]
                     i += 1
