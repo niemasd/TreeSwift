@@ -185,7 +185,8 @@ class Node:
             s = str(node.label)
             for c in UNSAFE_SYMBOLS:
                 if c in s:
-                    s = f"'{s}'"; break
+                    s = "'" + s.replace("'", "''") + "'"
+                    break
             return s
 
         # helper function to append branch

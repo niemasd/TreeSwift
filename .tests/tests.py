@@ -116,6 +116,11 @@ def test_mrca_matrix(t):
     m = t.mrca_matrix()
 def test_newick(t):
     s = t.newick(); s = str(t)
+    quoted = "[&R] ('O''Brien, A.':1,OBrien:2)'group''s name';"
+    tree = read_tree_newick(quoted)
+    assert [n.label for n in tree.root.children] == ["O'Brien, A.", "OBrien"]
+    assert tree.root.label == "group's name"
+    assert tree.newick() == quoted
 def test_num_lineages_at(t):
     o = t.num_lineages_at(0)
     o = t.num_lineages_at(1)
